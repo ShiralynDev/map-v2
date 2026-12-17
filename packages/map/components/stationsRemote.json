@@ -312,18 +312,6 @@
 		"id": "Adampol"
 	},
 	{
-		"Name": "Świdnik Port Lotniczy",
-		"Prefix": "",
-		"DifficultyLevel": 0,
-		"MainImageURL": "",
-		"AdditionalImage1URL": "",
-		"AdditionalImage2URL": "",
-		"DispatchedBy": [],
-		"Latititude": 51.2256164,
-		"Longitude": 22.6836106,
-		"id": "Świdnik"
-	},
-	{
 		"Name": "Kanie",
 		"Prefix": "",
 		"DifficultyLevel": 0,
