@@ -21,7 +21,7 @@
 	},
 	{
 		"code": "int1",
-		"offsetSeconds": 3600
+		"offsetSeconds": 0
 	},
 	{
 		"code": "int4",
@@ -74,5 +74,25 @@
 	{
 		"code": "xbx3",
 		"offsetSeconds": -28800
+	},
+	{
+		"code": "int11",
+		"offsetSeconds": 3600
+	},
+	{
+		"code": "de11",
+		"offsetSeconds": 3600
+	},
+	{
+		"code": "cz11",
+		"offsetSeconds": 3600
+	},
+	{
+		"code": "fr11",
+		"offsetSeconds": 3600
+	},
+	{
+		"code": "pl11",
+		"offsetSeconds": 3600
 	}
 ]
