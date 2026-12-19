@@ -29,7 +29,7 @@ import {
 	MapContainer,
 	TileLayer,
 } from "react-leaflet";
-import Control from "react-leaflet-custom-control";
+import MapControl from "./MapControl";
 import { useSelectedTrain } from "../contexts/SelectedTrainContext";
 import style from "../styles/BottomLeftControls.module.css";
 import styles from "../styles/Home.module.css";
@@ -185,7 +185,7 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 				zoomControl={false}
 				style={{ height: "100vh", width: "100vw" }}
 			>
-				<Control position="bottomleft">
+				<MapControl position="bottomleft">
 					<div className={style.container}>
 						<Tooltip label="Our GitHub" position="right">
 							<a
@@ -258,7 +258,7 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 							</button>
 						</Tooltip>
 					</div>
-				</Control>
+				</MapControl>
 
 				{isSatellite ? (
 					<>
