@@ -78,11 +78,6 @@ export const TopNavigation = ({ disableMapFeatures }: TopNavigationProps) => {
 								className={style.icons}
 								size={24}
 							/>
-							<MdMenu
-								onClick={() => setDropdown(!dropdown)}
-								className={style.icons}
-								size={24}
-							/>
 						</>
 					)}
 					<img
@@ -144,7 +139,6 @@ export const TopNavigation = ({ disableMapFeatures }: TopNavigationProps) => {
 				</div>
 			</nav>
 
-			{dropdown && <NavigationDropdown />}
 			<style jsx>
 				{`
 
