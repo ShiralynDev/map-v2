@@ -196,7 +196,12 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 				style={{ height: "100vh", width: "100vw" }}
 			>
 				<MapControl position="bottomleft">
-					<div className={style.container}>
+					<div 
+						className={style.container}
+						onClick={(e) => { e.stopPropagation(); }}
+						onDoubleClick={(e) => { e.stopPropagation(); }}
+						onMouseDown={(e) => { e.stopPropagation(); }}
+					>
 						<Tooltip label="Our GitHub" position="right">
 							<a
 								href="https://github.com/ShiralynDev/map-v2"
