@@ -15,6 +15,7 @@ import {
 	MdFullscreen,
 	MdFullscreenExit,
 	MdOutlineTraffic,
+	MdRoute,
 	MdSatellite,
 	MdSatelliteAlt,
 	MdSpeakerNotes,
@@ -23,6 +24,7 @@ import {
 	MdZoomIn,
 	MdZoomOut,
 } from "react-icons/md";
+import { TbRoute, TbRouteOff } from "react-icons/tb";
 import {
 	LayerGroup,
 	LayersControl,
@@ -38,6 +40,7 @@ import SelectedTrainPopup from "./SelectedTrainPopup";
 import { MainlineSignals, OtherSignals } from "./Signals";
 import SneakpeekMarkers from "./Sneakpeeks";
 import SpotlightSearch from "./SpotlightSearch";
+import TrainRoute from "./TrainRoute"
 
 type MapProps = {
 	serverId: string | string[];
@@ -67,6 +70,12 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 		defaultValue: false,
 	});
 
+	const [showTrainRoute, setShowTrainRoute] = useLocalStorage({
+		key: "showTrainRoute",
+		defaultValue: false,
+	});
+
+
 	const { toggle: toggleFullscreen, fullscreen } = useFullscreen();
 	const FullscreenIcon = fullscreen ? MdFullscreenExit : MdFullscreen;
 
@@ -75,6 +84,7 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 	const RenderPopupIcon =
 		renderPopup === true ? MdSpeakerNotes : MdSpeakerNotesOff;
 	const SatelliteIcon = isSatellite === true ? MdSatellite : MdSatelliteAlt;
+	const TrainRouteIcon = showTrainRoute === true ? TbRoute : TbRouteOff
 
 	const { selectedTrain, setSelectedTrain } = useSelectedTrain();
 	const [stations, setStations] = useState<Station[] | null>(null);
@@ -250,6 +260,18 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 						</Tooltip>
 
 						<Tooltip
+							label={`${showTrainRoute ? "Hide" : "Show"} train route`}
+							position="right"
+						>
+							<button type="button" className={style.icon}>
+								<TrainRouteIcon
+									onClick={() => setShowTrainRoute((prev) => !prev)}
+									size={24}
+								/>
+							</button>
+						</Tooltip>
+
+						<Tooltip
 							label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
 							position="right"
 						>
@@ -278,6 +300,10 @@ const LeaftletMap = ({ serverId }: MapProps) => {
 						attribution='&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> | &copy; <a href="http://www.openrailwaymap.org/">OpenRailwayMap</a> | <a href="https://discord.gg/d65Q8gWM5W">Created by SimRail France 🇫🇷 Community</a>'
 						url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 					/>
+				)}
+
+				{showTrainRoute && selectedTrain && (
+					<TrainRoute train={selectedTrain} serverCode={serverId} />
 				)}
 
 				<LayersControl position="bottomright" collapsed={true}>
