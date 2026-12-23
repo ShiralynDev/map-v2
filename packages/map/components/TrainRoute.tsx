@@ -58,8 +58,6 @@ const TrainRoute = ({ train, serverCode }: TrainRouteProps) => {
                 }
                 const journey = journeys[0];
 
-                console.log(journeys)
-
                 const routeResponse = await fetch(`https://apis.simrail.tools/sit-journeys/v3/${journey.id}/route`);
                 if (!routeResponse.ok) {
                     console.log(`Failed to get route for journey ${journey.id}, trainNo ${train.TrainNoLocal}`);
